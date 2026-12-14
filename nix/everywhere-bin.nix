@@ -7,6 +7,8 @@
 , python3
 , desktop-file-utils
 , xdg-utils
+, grim
+, wl-clipboard
 , release
 , icu
 , openssl
@@ -48,8 +50,11 @@ in stdenv.mkDerivation {
     sha256 = release.sha256.${asset};
   };
 
-  nativeBuildInputs = [ autoPatchelfHook makeWrapper zstd ];
+  nativeBuildInputs = [ autoPatchelfHook makeWrapper zstd desktop-file-utils ];
   buildInputs = libraries;
+  # OAuth opens Environment.ProcessPath directly, bypassing the PATH wrapper.
+  # The .NET native libraries also need to resolve dlopen dependencies such as ICU.
+  appendRunpaths = [ (lib.makeLibraryPath [ icu openssl ]) ];
   dontUnpack = true;
   dontBuild = true;
   dontStrip = true;
@@ -61,13 +66,13 @@ in stdenv.mkDerivation {
     app="$out/lib/everywhere"
     chmod +x "$app/Everywhere" "$app/Everywhere.Watchdog"
     makeWrapper "$app/Everywhere" "$out/bin/Everywhere" \
-      --prefix PATH : ${lib.makeBinPath [ python3 glib xdg-utils desktop-file-utils ]} \
+      --prefix PATH : ${lib.makeBinPath [ python3 glib xdg-utils desktop-file-utils grim wl-clipboard ]} \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath libraries}
     ln -s Everywhere "$out/bin/ew"
     install -Dm644 "$app/Everywhere-icon.png" "$out/share/icons/hicolor/256x256/apps/Everywhere.png"
     install -Dm644 "$app/LICENSE" "$out/share/licenses/everywhere-bin/LICENSE"
     mkdir -p "$out/share/applications"
-    cat > "$out/share/applications/Everywhere.desktop" <<DESKTOP
+    cat > "$out/share/applications/com.Sylinko.Everywhere.desktop" <<DESKTOP
     [Desktop Entry]
     Type=Application
     Name=Everywhere
@@ -76,6 +81,7 @@ in stdenv.mkDerivation {
     Terminal=false
     Categories=Utility;
     DESKTOP
+    desktop-file-validate "$out/share/applications/com.Sylinko.Everywhere.desktop"
     runHook postInstall
   '';
 

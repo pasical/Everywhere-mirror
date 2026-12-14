@@ -29,9 +29,15 @@ jobs:
           nix build .#everywhere-canary --out-link "$RUNNER_TEMP/everywhere-canary"
       - name: Verify a profile installation and both launchers
         run: |
-          nix profile install --profile "$RUNNER_TEMP/profile" .#everywhere-bin
+          nix profile add --profile "$RUNNER_TEMP/profile" .#everywhere-bin
           "$RUNNER_TEMP/profile/bin/ew" update --help | grep -F 'Everywhere installer'
           "$RUNNER_TEMP/everywhere-canary/bin/ew" update --help | grep -F 'Everywhere installer'
+      - name: Check the desktop ID and direct OAuth entry point
+        run: |
+          for package in "$RUNNER_TEMP/everywhere-stable" "$RUNNER_TEMP/everywhere-canary"; do
+            test -f "$package/share/applications/com.Sylinko.Everywhere.desktop"
+            env -u LD_LIBRARY_PATH "$package/lib/everywhere/Everywhere" update --installer-version
+          done
       - name: Verify the NUR entry point
         run: |
           nix eval --impure --expr '
