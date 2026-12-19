@@ -1,0 +1,26 @@
+{
+  "source_repository": "Sylinko/Everywhere",
+  "source_release_id": 489255488,
+  "source_commit": "85bf7f7a7f27cfcd45ff1228b1394f6c0eb5c542",
+  "tag": "v1.0.0-canary.20261220.43",
+  "upstream_assets": [
+    {
+      "id": 906778674,
+      "name": "Everywhere-Linux-x64-v1.0.0-canary.20261220.43.deb",
+      "size": 75318326,
+      "digest": "sha256:5f5551f1aa31b91ad1835459b24e33de24423f5499f4f0914933827089f99055"
+    },
+    {
+      "id": 906778683,
+      "name": "Everywhere-Linux-x64-v1.0.0-canary.20261220.43.tar.zst",
+      "size": 76433541,
+      "digest": "sha256:99fa4de6438bc69c39bd9d8938f8aa5ffbc3a008eb69a6ed196b383be120b17b"
+    }
+  ],
+  "sha256": {
+    "Everywhere-Linux-x64-v1.0.0-canary.20261220.43.deb": "5f5551f1aa31b91ad1835459b24e33de24423f5499f4f0914933827089f99055",
+    "Everywhere-Linux-x64-v1.0.0-canary.20261220.43.tar.zst": "99fa4de6438bc69c39bd9d8938f8aa5ffbc3a008eb69a6ed196b383be120b17b",
+    "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "Everywhere-icon.png": "ef52179d078f3ee23a1eec9ded2dbb8a9529de49dd4412375fea7566f9f83c34"
+  }
+}
